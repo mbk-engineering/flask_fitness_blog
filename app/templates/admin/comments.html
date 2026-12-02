@@ -1,0 +1,61 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Comments Moderation — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<div class="section-header">
+  <div>
+    <h1 class="section-title">Comments Moderation</h1>
+    <p class="section-subtitle">Approve, reject, or delete community comments.</p>
+  </div>
+  <div style="display:flex; gap:0.4rem;">
+    <a href="{{ url_for('admin.comments_manage') }}" class="btn btn-outline btn-sm">All</a>
+    <a href="{{ url_for('admin.comments_manage', status='approved') }}" class="btn btn-outline btn-sm">Approved</a>
+    <a href="{{ url_for('admin.comments_manage', status='pending') }}" class="btn btn-outline btn-sm">Pending</a>
+    <a href="{{ url_for('admin.comments_manage', status='rejected') }}" class="btn btn-outline btn-sm">Rejected</a>
+  </div>
+</div>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Article</th>
+        <th>Comment</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in comments %}
+        <tr>
+          <td><strong>{{ c.user.username }}</strong></td>
+          <td><a href="{{ url_for('article.detail', slug=c.article.slug) }}">{{ c.article.title[:40] }}</a></td>
+          <td>{{ c.content[:120] }}</td>
+          <td><span class="badge-neutral">{{ c.status }}</span></td>
+          <td>
+            <div style="display:flex; gap:0.4rem;">
+              <form action="{{ url_for('admin.comment_moderate', comment_id=c.id) }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="status" value="approved">
+                <button type="submit" class="btn btn-outline btn-sm">Approve</button>
+              </form>
+              <form action="{{ url_for('admin.comment_moderate', comment_id=c.id) }}" method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="status" value="rejected">
+                <button type="submit" class="btn btn-outline btn-sm">Reject</button>
+              </form>
+              <form action="{{ url_for('admin.comment_delete', comment_id=c.id) }}" method="post" onsubmit="return confirm('Delete comment?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--accent);">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5">No comments found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

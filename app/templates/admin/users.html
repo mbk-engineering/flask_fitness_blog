@@ -1,0 +1,47 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Users — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="section-title">Users &amp; Roles</h1>
+<p class="section-subtitle" style="margin-bottom:1.5rem;">Manage member accounts, roles, and active status.</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td><strong>{{ u.username }}</strong></td>
+          <td>{{ u.email }}</td>
+          <td>
+            <form action="{{ url_for('admin.user_change_role', user_id=u.id) }}" method="post" style="display:flex; gap:0.4rem;">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <select name="role_name" class="form-control" style="padding:0.25rem 0.5rem; width:auto;">
+                {% for r in roles %}
+                  <option value="{{ r.name }}" {% if u.role_id == r.id %}selected{% endif %}>{{ r.name }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="btn btn-outline btn-sm">Update</button>
+            </form>
+          </td>
+          <td><span class="badge-neutral">{% if u.is_active %}Active{% else %}Suspended{% endif %}</span></td>
+          <td>
+            <form action="{{ url_for('admin.user_toggle_active', user_id=u.id) }}" method="post" onsubmit="return confirm('Change active status for {{ u.username }}?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-outline btn-sm">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+<article class="editorial-card">
+  <a href="{{ url_for('article.detail', slug=article.slug) }}" class="card-thumb">
+    <img src="{{ article.featured_image or url_for('static', filename='images/hero-male-athlete.jpg') }}" alt="{{ article.title }}" loading="lazy">
+  </a>
+  <div class="card-body">
+    <a href="{{ url_for('main.category_view', slug=article.category.slug) }}" class="badge-cat">{{ article.category.name }}</a>
+    <h3 class="card-title">
+      <a href="{{ url_for('article.detail', slug=article.slug) }}">{{ article.title }}</a>
+    </h3>
+    <p class="card-desc">{{ article.description[:135] }}{% if article.description|length > 135 %}...{% endif %}</p>
+    <div class="card-meta">
+      <span>{{ article.author.username }}</span>
+      <span>&middot;</span>
+      <span>{{ (article.published_at or article.created_at).strftime('%b %d, %Y') }}</span>
+      <span>&middot;</span>
+      <span>{{ article.reading_time }} min read</span>
+      {% if article.ratings_count > 0 %}
+        <span class="rating-pill">&#9733; {{ article.average_rating }}</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

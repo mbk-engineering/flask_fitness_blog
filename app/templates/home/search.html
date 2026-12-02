@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Search{% if query %}: {{ query }}{% endif %} — IronForge{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Editorial Archive</span>
+        <h1 class="section-title">{% if query %}Results for "{{ query }}"{% else %}All Published Articles{% endif %}</h1>
+        <p class="section-subtitle">{{ pagination.total }} article(s) found.</p>
+      </div>
+    </div>
+
+    {% if pagination.items %}
+      <div class="card-grid-3">
+        {% for article in pagination.items %}
+          {% include "components/_article_card.html" %}
+        {% endfor %}
+      </div>
+      {% include "components/_pagination.html" with context %}
+    {% else %}
+      <div class="box-panel">
+        <p style="margin:0;">No matching articles found. Try searching for "chest", "hypertrophy", or "macros".</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

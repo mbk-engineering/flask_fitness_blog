@@ -1,0 +1,95 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin Dashboard — IronForge{% endblock %}
+
+{% block admin_content %}
+<div class="section-header">
+  <div>
+    <h1 class="section-title">Dashboard Overview</h1>
+    <p class="section-subtitle">Manage editorial articles, workout programs, users, and community moderation.</p>
+  </div>
+  <a href="{{ url_for('admin.article_create') }}" class="btn btn-primary">+ New Article</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_articles }}</div>
+    <div class="stat-label">Total Articles</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.published_articles }}</div>
+    <div class="stat-label">Published</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.draft_articles }}</div>
+    <div class="stat-label">Drafts</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_users }}</div>
+    <div class="stat-label">Registered Users</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_comments }}</div>
+    <div class="stat-label">Comments</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_ratings }}</div>
+    <div class="stat-label">Ratings</div>
+  </div>
+</div>
+
+<div class="card-grid-2">
+  <div class="data-table-wrap">
+    <div style="padding:1rem 1.25rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+      <strong>Recent Articles</strong>
+      <a href="{{ url_for('admin.articles_list') }}" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for art in recent_articles %}
+          <tr>
+            <td><a href="{{ url_for('admin.article_edit', article_id=art.id) }}" style="font-weight:600;">{{ art.title }}</a></td>
+            <td><span class="badge-neutral">{{ art.status }}</span></td>
+            <td>{{ art.updated_at.strftime('%b %d') }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3">No articles yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="data-table-wrap">
+    <div style="padding:1rem 1.25rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+      <strong>Recent Community Activity</strong>
+      <a href="{{ url_for('admin.comments_manage') }}" class="btn btn-outline btn-sm">Moderate</a>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Comment</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in recent_comments %}
+          <tr>
+            <td><strong>{{ c.user.username }}</strong></td>
+            <td>{{ c.content[:55] }}{% if c.content|length > 55 %}...{% endif %}</td>
+            <td><span class="badge-neutral">{{ c.status }}</span></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="3">No comments yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

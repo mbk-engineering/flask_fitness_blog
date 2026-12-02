@@ -1,0 +1,82 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Manage Articles — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<div class="section-header">
+  <div>
+    <h1 class="section-title">Articles</h1>
+    <p class="section-subtitle">Create, edit, publish, schedule, and preview editorial content.</p>
+  </div>
+  <a href="{{ url_for('admin.article_create') }}" class="btn btn-primary">+ Create Article</a>
+</div>
+
+<form method="get" class="box-panel" style="margin-top:0; margin-bottom:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+  <input type="text" name="q" value="{{ search }}" placeholder="Search title or slug..." class="form-control" style="max-width:260px;">
+  <select name="category_id" class="form-control" style="max-width:200px;">
+    <option value="">All Categories</option>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}" {% if selected_category == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" class="form-control" style="max-width:170px;">
+    <option value="">All Statuses</option>
+    <option value="published" {% if selected_status == 'published' %}selected{% endif %}>Published</option>
+    <option value="draft" {% if selected_status == 'draft' %}selected{% endif %}>Draft</option>
+    <option value="scheduled" {% if selected_status == 'scheduled' %}selected{% endif %}>Scheduled</option>
+  </select>
+  <button type="submit" class="btn btn-outline btn-sm">Filter</button>
+  <a href="{{ url_for('admin.articles_list') }}" class="btn btn-ghost btn-sm">Reset</a>
+</form>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Pick</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for article in pagination.items %}
+        <tr>
+          <td>
+            <strong>{{ article.title }}</strong><br>
+            <span style="font-size:0.78rem; color:var(--text-light);">/{{ article.slug }}</span>
+          </td>
+          <td>{{ article.category.name }}</td>
+          <td>{{ article.author.username }}</td>
+          <td><span class="badge-neutral">{{ article.status }}</span></td>
+          <td>{% if article.is_featured %}&#9733;{% else %}—{% endif %}</td>
+          <td>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <a href="{{ url_for('admin.article_preview', article_id=article.id) }}" class="btn btn-outline btn-sm">Preview</a>
+              <a href="{{ url_for('admin.article_edit', article_id=article.id) }}" class="btn btn-outline btn-sm">Edit</a>
+              {% if article.status != 'published' %}
+                <form action="{{ url_for('admin.article_publish', article_id=article.id) }}" method="post">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-primary btn-sm">Publish</button>
+                </form>
+              {% else %}
+                <form action="{{ url_for('admin.article_unpublish', article_id=article.id) }}" method="post">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-outline btn-sm">Unpublish</button>
+                </form>
+              {% endif %}
+              <form action="{{ url_for('admin.article_delete', article_id=article.id) }}" method="post" onsubmit="return confirm('Delete this article permanently?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--accent);">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6">No articles match your filter.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ program.title }} — IronForge Programs{% endblock %}
+
+{% block content %}
+<article class="article-container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ url_for('main.index') }}">Home</a>
+    <span>&rsaquo;</span>
+    <a href="{{ url_for('main.index') }}#top-programs">Top Programs</a>
+    <span>&rsaquo;</span>
+    <span>{{ program.title }}</span>
+  </nav>
+
+  <span class="badge-cat">{{ program.difficulty }}</span>
+  <h1 class="article-headline">{{ program.title }}</h1>
+  <p class="article-lead">{{ program.description }}</p>
+
+  <div class="article-meta-bar">
+    <div><strong>Duration:</strong> {{ program.duration }}</div>
+    <div><strong>Target Muscles:</strong> {{ program.target_muscles }}</div>
+    <div class="rating-pill">&#9733; {{ program.rating }} / 5.0</div>
+  </div>
+
+  <div class="article-featured-img">
+    <img src="{{ program.image or url_for('static', filename='images/program-ppl.jpg') }}" alt="{{ program.title }}">
+  </div>
+
+  <div class="box-panel">
+    <h3>How to Run This Split</h3>
+    <p>Focus on progressive overload across your primary compound lifts each week. Log every working set, maintain 1–2 reps in reserve on isolation movements, and pair this split with 1.8–2.2 g/kg of daily protein.</p>
+    <a href="{{ url_for('main.index') }}#top-programs" class="btn btn-outline">Back to All Programs</a>
+  </div>
+
+  {% if related_workouts %}
+    <div style="margin-top:3rem;">
+      <h2 style="margin-bottom:1.25rem;">Recommended Workouts</h2>
+      <div class="card-grid-3">
+        {% for article in related_workouts %}
+          {% include "components/_article_card.html" %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

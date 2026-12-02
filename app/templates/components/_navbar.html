@@ -1,0 +1,39 @@
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="{{ url_for('main.index') }}">
+      <span class="brand-mark">IF</span>
+      <span>IronForge</span>
+    </a>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-label="Toggle navigation">&#9776;</button>
+
+    <ul class="nav-links" data-nav-menu>
+      <li><a href="{{ url_for('main.index') }}#top" class="{% if request.endpoint == 'main.index' %}active{% endif %}">Home</a></li>
+      <li><a href="{{ url_for('main.index') }}#our-picks">Our Picks</a></li>
+      <li><a href="{{ url_for('main.index') }}#new-workouts">New Workouts</a></li>
+      <li><a href="{{ url_for('main.index') }}#top-programs">Top Programs</a></li>
+      <li><a href="{{ url_for('main.index') }}#fitness-updates">Fitness Updates</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <form class="search-inline" action="{{ url_for('main.search') }}" method="get" role="search">
+        <input type="search" name="q" placeholder="Search..." value="{{ request.args.get('q', '') }}" aria-label="Search articles">
+        <button type="submit" aria-label="Submit search">&#128269;</button>
+      </form>
+
+      {% if current_user.is_authenticated %}
+        {% if current_user.is_admin %}
+          <a class="btn btn-primary btn-sm" href="{{ url_for('admin.dashboard') }}">Admin</a>
+        {% endif %}
+        <a class="btn btn-outline btn-sm" href="{{ url_for('auth.profile') }}">{{ current_user.username }}</a>
+        <form action="{{ url_for('auth.logout') }}" method="post" style="display:inline;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-ghost btn-sm" type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a class="btn btn-outline btn-sm" href="{{ url_for('auth.login') }}">Login</a>
+        <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Join</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

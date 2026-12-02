@@ -1,0 +1,32 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Media Library — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="section-title">Media Library</h1>
+<p class="section-subtitle" style="margin-bottom:1.5rem;">Manage uploaded images in <code>static/uploads/</code>.</p>
+
+{% if images %}
+  <div class="card-grid">
+    {% for img in images %}
+      <div class="editorial-card">
+        <div class="card-thumb">
+          <img src="{{ img.url }}" alt="{{ img.name }}">
+        </div>
+        <div class="card-body">
+          <strong style="font-size:0.85rem; word-break:break-all;">{{ img.name }}</strong>
+          <span style="font-size:0.78rem; color:var(--text-light); margin-bottom:0.75rem;">{{ img.size_kb }} KB</span>
+          <form action="{{ url_for('admin.image_delete') }}" method="post" onsubmit="return confirm('Delete this uploaded image?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="image_url" value="{{ img.url }}">
+            <button type="submit" class="btn btn-outline btn-sm" style="color:var(--accent);">Delete Image</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="box-panel">
+    <p style="margin:0;">No user-uploaded images yet. Images uploaded via the article or program forms will appear here.</p>
+  </div>
+{% endif %}
+{% endblock %}

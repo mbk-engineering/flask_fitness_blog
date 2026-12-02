@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} — IronForge{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Category</span>
+        <h1 class="section-title">{{ category.name }}</h1>
+        {% if category.description %}
+          <p class="section-subtitle">{{ category.description }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if pagination.items %}
+      <div class="card-grid-3">
+        {% for article in pagination.items %}
+          {% include "components/_article_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="box-panel">
+        <p style="margin:0;">No published articles in this category yet.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}My Profile — IronForge{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-card" style="max-width:560px;">
+    <div style="display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+      <img class="author-avatar" style="width:64px; height:64px;" src="{{ current_user.profile_image or url_for('static', filename='images/author-coach.jpg') }}" alt="{{ current_user.username }}">
+      <div>
+        <h1 style="font-size:1.5rem; margin-bottom:0.2rem;">{{ current_user.username }}</h1>
+        <span class="badge-neutral">{{ current_user.role.name|title }}</span>
+      </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control") }}
+        {% for err in form.username.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.bio.label(class="form-label") }}
+        {{ form.bio(class="form-control", rows=3, placeholder="Tell the community about your training goals...") }}
+        {% for err in form.bio.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.profile_image.label(class="form-label") }}
+        {{ form.profile_image(class="form-control") }}
+        {% for err in form.profile_image.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,196 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{% if mode == 'edit' %}Edit Article{% else %}New Article{% endif %} — IronForge Admin{% endblock %}
+
+{% block head_extra %}
+<link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+{% endblock %}
+
+{% block admin_content %}
+<div class="section-header">
+  <div>
+    <h1 class="section-title">{% if mode == 'edit' %}Edit Article{% else %}Create New Article{% endif %}</h1>
+    <p class="section-subtitle">Configure editorial copy, rich text, images, metadata, and SEO.</p>
+  </div>
+  <a href="{{ url_for('admin.articles_list') }}" class="btn btn-outline btn-sm">&larr; Back to Articles</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="box-panel" style="margin-top:0;">
+  {{ form.hidden_tag() }}
+
+  <div class="card-grid-2">
+    <div class="form-group">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class="form-control") }}
+      {% for err in form.title.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+    </div>
+
+    <div class="form-group">
+      {{ form.slug.label(class="form-label") }}
+      {{ form.slug(class="form-control", placeholder="auto-generated-from-title") }}
+      {% for err in form.slug.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+    </div>
+  </div>
+
+  <div class="form-group">
+    {{ form.subtitle.label(class="form-label") }}
+    {{ form.subtitle(class="form-control") }}
+  </div>
+
+  <div class="card-grid-3">
+    <div class="form-group">
+      {{ form.category_id.label(class="form-label") }}
+      {{ form.category_id(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.author_id.label(class="form-label") }}
+      {{ form.author_id(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.status.label(class="form-label") }}
+      {{ form.status(class="form-control") }}
+    </div>
+  </div>
+
+  <div class="card-grid-3">
+    <div class="form-group">
+      {{ form.difficulty.label(class="form-label") }}
+      {{ form.difficulty(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.target_muscle.label(class="form-label") }}
+      {{ form.target_muscle(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.reading_time.label(class="form-label") }}
+      {{ form.reading_time(class="form-control") }}
+    </div>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="form-group">
+      {{ form.published_at.label(class="form-label") }}
+      {{ form.published_at(class="form-control", type="datetime-local") }}
+    </div>
+    <div class="form-group" style="display:flex; align-items:center; gap:0.6rem; padding-top:1.75rem;">
+      {{ form.is_featured() }}
+      {{ form.is_featured.label(class="form-label", style="margin:0;") }}
+    </div>
+  </div>
+
+  <div class="form-group">
+    {{ form.description.label(class="form-label") }}
+    {{ form.description(class="form-control", rows=2) }}
+    {% for err in form.description.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+  </div>
+
+  <div class="form-group">
+    {{ form.content.label(class="form-label") }}
+    <div id="quill-editor" style="min-height:260px; background:#fff;"></div>
+    {{ form.content(id="article-content-input", style="display:none;") }}
+    {% for err in form.content.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+  </div>
+
+  <div class="card-grid-2">
+    <div class="form-group">
+      {{ form.featured_image.label(class="form-label") }}
+      {{ form.featured_image(class="form-control") }}
+      {% if article and article.featured_image %}
+        <img src="{{ article.featured_image }}" alt="Current featured" style="margin-top:0.6rem; max-height:130px; border-radius:var(--radius-sm);">
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      {{ form.additional_images.label(class="form-label") }}
+      {{ form.additional_images(class="form-control", multiple=True) }}
+      {% if article and article.extra_images_list %}
+        <div style="margin-top:0.5rem;">
+          <label style="font-size:0.82rem;"><input type="checkbox" name="clear_extra_images" value="1"> Clear existing additional images</label>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card-grid-2">
+    <div class="form-group">
+      {{ form.seo_title.label(class="form-label") }}
+      {{ form.seo_title(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.seo_description.label(class="form-label") }}
+      {{ form.seo_description(class="form-control", rows=2) }}
+    </div>
+  </div>
+
+  <div style="display:flex; gap:0.75rem; margin-top:1rem;">
+    <button type="submit" class="btn btn-primary">Save Article</button>
+    <a href="{{ url_for('admin.articles_list') }}" class="btn btn-outline">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const hiddenInput = document.getElementById("article-content-input");
+    const editorEl = document.getElementById("quill-editor");
+    if (!window.Quill) {
+      hiddenInput.style.display = "block";
+      hiddenInput.rows = 10;
+      editorEl.style.display = "none";
+      return;
+    }
+
+    const quill = new Quill("#quill-editor", {
+      theme: "snow",
+      modules: {
+        toolbar: {
+          container: [
+            [{ header: [2, 3, false] }],
+            ["bold", "italic", "underline", "blockquote"],
+            [{ list: "ordered" }, { list: "bullet" }],
+            ["link", "image"],
+            ["clean"]
+          ],
+          handlers: {
+            image: function () {
+              const input = document.createElement("input");
+              input.setAttribute("type", "file");
+              input.setAttribute("accept", "image/png,image/jpeg,image/webp");
+              input.click();
+              input.onchange = async () => {
+                const file = input.files[0];
+                if (!file) return;
+                const fd = new FormData();
+                fd.append("image", file);
+                const csrf = document.querySelector('input[name="csrf_token"]').value;
+                const res = await fetch("{{ url_for('admin.upload_inline_image') }}", {
+                  method: "POST",
+                  headers: { "X-CSRFToken": csrf },
+                  body: fd
+                });
+                const data = await res.json();
+                if (data.url) {
+                  const range = quill.getSelection(true);
+                  quill.insertEmbed(range.index, "image", data.url);
+                } else {
+                  alert(data.error || "Image upload failed.");
+                }
+              };
+            }
+          }
+        }
+      }
+    });
+
+    if (hiddenInput.value) {
+      quill.clipboard.dangerouslyPasteHTML(hiddenInput.value);
+    }
+
+    const form = hiddenInput.closest("form");
+    form.addEventListener("submit", () => {
+      hiddenInput.value = quill.root.innerHTML;
+    });
+  });
+</script>
+{% endblock %}

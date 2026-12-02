@@ -1,0 +1,17 @@
+<aside class="admin-sidebar">
+  <div class="admin-sidebar-title">Administration</div>
+  <ul class="admin-nav">
+    <li><a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">Dashboard Overview</a></li>
+    <li><a href="{{ url_for('admin.articles_list') }}" class="{% if 'article' in (request.endpoint or '') %}active{% endif %}">Articles</a></li>
+    <li><a href="{{ url_for('admin.categories_manage') }}" class="{% if 'categor' in (request.endpoint or '') %}active{% endif %}">Categories</a></li>
+    <li><a href="{{ url_for('admin.programs_manage') }}" class="{% if 'program' in (request.endpoint or '') %}active{% endif %}">Workout Programs</a></li>
+    <li><a href="{{ url_for('admin.images_manage') }}" class="{% if 'image' in (request.endpoint or '') %}active{% endif %}">Media Library</a></li>
+    <li><a href="{{ url_for('admin.users_manage') }}" class="{% if 'user' in (request.endpoint or '') %}active{% endif %}">Users</a></li>
+    <li><a href="{{ url_for('admin.comments_manage') }}" class="{% if 'comment' in (request.endpoint or '') %}active{% endif %}">Comments</a></li>
+    <li><a href="{{ url_for('admin.ratings_manage') }}" class="{% if 'rating' in (request.endpoint or '') %}active{% endif %}">Ratings &amp; Stats</a></li>
+    <li><a href="{{ url_for('admin.newsletter_manage') }}" class="{% if 'newsletter' in (request.endpoint or '') %}active{% endif %}">Newsletter</a></li>
+    <li style="margin-top:1rem; border-top:1px solid #262930; padding-top:0.75rem;">
+      <a href="{{ url_for('main.index') }}">&larr; View Public Site</a>
+    </li>
+  </ul>
+</aside>

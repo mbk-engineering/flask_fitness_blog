@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Sign In — IronForge{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="auth-card">
+    <span class="eyebrow">Member Access</span>
+    <h1 style="font-size:1.75rem; margin-bottom:0.4rem;">Sign In</h1>
+    <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1.5rem;">
+      Access your profile, rate articles, and join the community discussion.
+    </p>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-control", placeholder="you@example.com") }}
+        {% for err in form.email.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control", placeholder="••••••••") }}
+        {% for err in form.password.errors %}<div class="form-error">{{ err }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+        {{ form.remember() }}
+        {{ form.remember.label(style="font-size:0.88rem; color:var(--text-muted);") }}
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+    </form>
+
+    <p style="text-align:center; margin:1.25rem 0 0; font-size:0.9rem; color:var(--text-muted);">
+      New to IronForge? <a href="{{ url_for('auth.register') }}" style="color:var(--accent); font-weight:600;">Create an account</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

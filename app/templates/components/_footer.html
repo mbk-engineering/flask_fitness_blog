@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:#fff; margin-bottom:0.75rem;">
+          <span class="brand-mark">IF</span>
+          <span>IronForge</span>
+        </div>
+        <p style="font-size:0.9rem; color:#9ca3af; max-width:300px;">
+          Evidence-based bodybuilding, strength training protocols, and performance nutrition built for dedicated lifters.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('main.index') }}">Home</a></li>
+          <li><a href="{{ url_for('main.index') }}#our-picks">Our Picks</a></li>
+          <li><a href="{{ url_for('main.index') }}#new-workouts">New Workouts</a></li>
+          <li><a href="{{ url_for('main.index') }}#top-programs">Top Programs</a></li>
+          <li><a href="{{ url_for('main.index') }}#fitness-updates">Fitness Updates</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">Categories</div>
+        <ul class="footer-links">
+          {% for cat in nav_categories %}
+            <li><a href="{{ url_for('main.category_view', slug=cat.slug) }}">{{ cat.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="mailto:editorial@ironforge.fit">editorial@ironforge.fit</a></li>
+          <li><a href="#newsletter">Weekly Training Brief</a></li>
+          <li><a href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 IronForge Editorial. All rights reserved.</span>
+      <span>Built with Flask, SQLAlchemy &amp; Clean Architecture.</span>
+    </div>
+  </div>
+</footer>

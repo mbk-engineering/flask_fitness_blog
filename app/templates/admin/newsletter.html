@@ -1,0 +1,37 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Newsletter Subscribers — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="section-title">Newsletter Subscribers</h1>
+<p class="section-subtitle" style="margin-bottom:1.5rem;">Manage readers subscribed to the IronForge Training Brief.</p>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Subscribed At</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for sub in subscribers %}
+        <tr>
+          <td><strong>{{ sub.email }}</strong></td>
+          <td>{{ sub.subscribed_at.strftime('%b %d, %Y %H:%M') }}</td>
+          <td><span class="badge-neutral">{% if sub.is_active %}Active{% else %}Inactive{% endif %}</span></td>
+          <td>
+            <form action="{{ url_for('admin.newsletter_delete', sub_id=sub.id) }}" method="post" onsubmit="return confirm('Remove subscriber {{ sub.email }}?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--accent);">Remove</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No subscribers yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

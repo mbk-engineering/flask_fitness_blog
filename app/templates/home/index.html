@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}IronForge — Fitness, Bodybuilding &amp; Strength Editorial{% endblock %}
+
+{% block content %}
+<section id="top" class="hero-editorial">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Strength &amp; Hypertrophy Publication</span>
+      <h1 class="hero-title">Build Real Muscle With Precision Training.</h1>
+      <p class="hero-subtitle">
+        Science-backed hypertrophy guides, structured gym splits, and practical nutrition protocols crafted by strength coaches for dedicated lifters.
+      </p>
+      <div class="hero-ctas">
+        <a href="#new-workouts" class="btn btn-primary">Explore Workouts</a>
+        <a href="#top-programs" class="btn btn-outline">Discover Programs</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="{{ url_for('static', filename='images/hero-male-athlete.jpg') }}" alt="Male athlete preparing for heavy barbell lift">
+    </div>
+  </div>
+</section>
+
+<section id="our-picks" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Editors' Selection</span>
+        <h2 class="section-title">Our Picks</h2>
+        <p class="section-subtitle">Essential reads on hypertrophy mechanics, volume landmarks, and nutrition.</p>
+      </div>
+      <a href="{{ url_for('main.search') }}" class="btn btn-outline btn-sm">All Articles</a>
+    </div>
+
+    {% if featured_articles %}
+      <div class="card-grid">
+        {% for article in featured_articles %}
+          {% include "components/_article_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color:var(--text-muted);">No featured articles published yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="new-workouts" class="section section-soft">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Gym Floor Protocols</span>
+        <h2 class="section-title">New Workouts</h2>
+        <p class="section-subtitle">Targeted sessions for chest, back, legs, shoulders, and arms.</p>
+      </div>
+      <a href="{{ url_for('main.category_view', slug='workouts') }}" class="btn btn-outline btn-sm">All Workouts</a>
+    </div>
+
+    {% if workout_articles %}
+      <div class="card-grid-3">
+        {% for article in workout_articles %}
+          <article class="editorial-card">
+            <a href="{{ url_for('article.detail', slug=article.slug) }}" class="card-thumb">
+              <img src="{{ article.featured_image or url_for('static', filename='images/workout-chest.jpg') }}" alt="{{ article.title }}" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.6rem;">
+                <span class="badge-cat" style="margin-bottom:0;">{{ article.target_muscle }}</span>
+                <span class="badge-neutral">{{ article.difficulty }}</span>
+              </div>
+              <h3 class="card-title"><a href="{{ url_for('article.detail', slug=article.slug) }}">{{ article.title }}</a></h3>
+              <p class="card-desc">{{ article.description[:120] }}{% if article.description|length > 120 %}...{% endif %}</p>
+              <div class="card-meta">
+                <span>Est. {{ article.reading_time * 9 }} min session</span>
+                <span>&middot;</span>
+                <a href="{{ url_for('article.detail', slug=article.slug) }}" style="color:var(--accent); font-weight:600;">Start Workout &rarr;</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color:var(--text-muted);">No workouts available yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="top-programs" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Structured Training Splits</span>
+        <h2 class="section-title">Top Programs</h2>
+        <p class="section-subtitle">Multi-week progressive overload blueprints for every training level.</p>
+      </div>
+    </div>
+
+    {% if programs %}
+      <div class="card-grid-3">
+        {% for prog in programs %}
+          <article class="editorial-card">
+            <a href="{{ url_for('main.program_detail', slug=prog.slug) }}" class="card-thumb">
+              <img src="{{ prog.image or url_for('static', filename='images/program-ppl.jpg') }}" alt="{{ prog.title }}" loading="lazy">
+            </a>
+            <div class="card-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                <span class="badge-neutral">{{ prog.difficulty }}</span>
+                <span class="rating-pill">&#9733; {{ prog.rating }}</span>
+              </div>
+              <h3 class="card-title"><a href="{{ url_for('main.program_detail', slug=prog.slug) }}">{{ prog.title }}</a></h3>
+              <p class="card-desc">{{ prog.description }}</p>
+              <div class="card-meta" style="justify-content:space-between;">
+                <span>{{ prog.duration }}</span>
+                <a href="{{ url_for('main.program_detail', slug=prog.slug) }}" class="btn btn-primary btn-sm">View Program</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="fitness-updates" class="section section-soft">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Latest Research &amp; Recovery</span>
+        <h2 class="section-title">Fitness Updates</h2>
+        <p class="section-subtitle">Muscle-building science, macro strategies, and recovery guidance.</p>
+      </div>
+    </div>
+
+    {% if fitness_updates %}
+      <div class="card-grid-2">
+        {% for article in fitness_updates %}
+          {% include "components/_article_card.html" %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="newsletter" class="section">
+  <div class="container">
+    <div class="newsletter-box">
+      <div>
+        <span class="eyebrow" style="color:#fca5a5;">Weekly Dispatch</span>
+        <h2 style="color:#fff; font-size:1.8rem; margin-bottom:0.25rem;">Get the IronForge Training Brief</h2>
+        <p>One weekly email with new hypertrophy research, workout splits, and clean macro recipes. No spam.</p>
+      </div>
+      <form class="newsletter-form" action="{{ url_for('main.newsletter_subscribe') }}" method="post">
+        {{ newsletter_form.hidden_tag() }}
+        {{ newsletter_form.email(placeholder="you@example.com", required=True, aria_label="Email address") }}
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

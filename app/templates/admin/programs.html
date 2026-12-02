@@ -1,0 +1,78 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Workout Programs — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="section-title">Workout Programs</h1>
+<p class="section-subtitle" style="margin-bottom:1.5rem;">Manage structured multi-week training splits.</p>
+
+<div class="card-grid-2">
+  <form method="post" enctype="multipart/form-data" class="box-panel" style="margin-top:0;">
+    {{ form.hidden_tag() }}
+    <h3 style="margin-bottom:1rem;">Add Workout Program</h3>
+    <div class="form-group">
+      {{ form.title.label(class="form-label") }}
+      {{ form.title(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.description.label(class="form-label") }}
+      {{ form.description(class="form-control", rows=3) }}
+    </div>
+    <div class="card-grid-2">
+      <div class="form-group">
+        {{ form.duration.label(class="form-label") }}
+        {{ form.duration(class="form-control", placeholder="e.g. 12 Weeks · 6 Days/Wk") }}
+      </div>
+      <div class="form-group">
+        {{ form.difficulty.label(class="form-label") }}
+        {{ form.difficulty(class="form-control") }}
+      </div>
+    </div>
+    <div class="card-grid-2">
+      <div class="form-group">
+        {{ form.target_muscles.label(class="form-label") }}
+        {{ form.target_muscles(class="form-control") }}
+      </div>
+      <div class="form-group">
+        {{ form.rating.label(class="form-label") }}
+        {{ form.rating(class="form-control") }}
+      </div>
+    </div>
+    <div class="form-group">
+      {{ form.image.label(class="form-label") }}
+      {{ form.image(class="form-control") }}
+    </div>
+    <button type="submit" class="btn btn-primary">Create Program</button>
+  </form>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Program</th>
+          <th>Level</th>
+          <th>Duration</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for prog in programs %}
+          <tr>
+            <td><strong>{{ prog.title }}</strong><br><span style="font-size:0.8rem; color:var(--text-light);">{{ prog.target_muscles }}</span></td>
+            <td>{{ prog.difficulty }}</td>
+            <td>{{ prog.duration }}</td>
+            <td>
+              <div style="display:flex; gap:0.4rem;">
+                <a href="{{ url_for('admin.program_edit', program_id=prog.id) }}" class="btn btn-outline btn-sm">Edit</a>
+                <form action="{{ url_for('admin.program_delete', program_id=prog.id) }}" method="post" onsubmit="return confirm('Delete this program?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--accent);">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

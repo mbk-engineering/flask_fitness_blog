@@ -1,0 +1,53 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Ratings &amp; Statistics — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="section-title">Ratings &amp; Statistics</h1>
+<p class="section-subtitle" style="margin-bottom:1.5rem;">Article rating averages and individual user scores.</p>
+
+<div class="data-table-wrap" style="margin-bottom:2rem;">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Article</th>
+        <th>Average Rating</th>
+        <th>Total Ratings</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for art in articles %}
+        <tr>
+          <td><a href="{{ url_for('article.detail', slug=art.slug) }}"><strong>{{ art.title }}</strong></a></td>
+          <td class="rating-pill">&#9733; {{ art.average_rating }}</td>
+          <td>{{ art.ratings_count }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="data-table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Article</th>
+        <th>Score</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in ratings %}
+        <tr>
+          <td>{{ r.user.username }}</td>
+          <td>{{ r.article.title }}</td>
+          <td class="rating-pill">&#9733; {{ r.score }} / 5</td>
+          <td>{{ r.created_at.strftime('%b %d, %Y') }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No ratings submitted yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

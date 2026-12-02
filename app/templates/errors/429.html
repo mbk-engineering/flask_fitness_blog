@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}429 Too Many Requests — IronForge{% endblock %}
+{% block content %}
+<div class="container" style="padding:5rem 1.25rem; text-align:center;">
+  <span class="eyebrow">Error 429</span>
+  <h1>Too Many Requests</h1>
+  <p style="color:var(--text-muted); margin-bottom:1.5rem;">Please wait a moment before trying again.</p>
+  <a href="{{ url_for('main.index') }}" class="btn btn-primary">Return Home</a>
+</div>
+{% endblock %}

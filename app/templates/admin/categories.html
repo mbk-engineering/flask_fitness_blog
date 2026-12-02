@@ -1,0 +1,55 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Categories — IronForge Admin{% endblock %}
+
+{% block admin_content %}
+<h1 class="section-title">Categories</h1>
+<p class="section-subtitle" style="margin-bottom:1.5rem;">Organize editorial articles into fitness topics.</p>
+
+<div class="card-grid-2">
+  <form method="post" class="box-panel" style="margin-top:0;">
+    {{ form.hidden_tag() }}
+    <h3 style="margin-bottom:1rem;">Add Category</h3>
+    <div class="form-group">
+      {{ form.name.label(class="form-label") }}
+      {{ form.name(class="form-control") }}
+    </div>
+    <div class="form-group">
+      {{ form.slug.label(class="form-label") }}
+      {{ form.slug(class="form-control", placeholder="optional-url-slug") }}
+    </div>
+    <div class="form-group">
+      {{ form.description.label(class="form-label") }}
+      {{ form.description(class="form-control", rows=2) }}
+    </div>
+    <button type="submit" class="btn btn-primary">Create Category</button>
+  </form>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Slug</th>
+          <th>Articles</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cat in categories %}
+          <tr>
+            <td><strong>{{ cat.name }}</strong></td>
+            <td>{{ cat.slug }}</td>
+            <td>{{ cat.articles.count() }}</td>
+            <td>
+              <form action="{{ url_for('admin.category_delete', category_id=cat.id) }}" method="post" onsubmit="return confirm('Delete this category?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-ghost btn-sm" style="color:var(--accent);">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
