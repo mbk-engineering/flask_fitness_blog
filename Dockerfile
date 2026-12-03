@@ -13,4 +13,5 @@ COPY . .
 
 EXPOSE 5000
 
-CMD ["sh", "-c", "flask db upgrade && flask seed-db && gunicorn --bind 0.0.0.0:5000 run:app"]
+# Render injects PORT at runtime; keep 5000 as the local Docker default.
+CMD ["sh", "-c", "flask db upgrade && flask seed-db && gunicorn --workers 2 --bind 0.0.0.0:${PORT:-5000} run:app"]
