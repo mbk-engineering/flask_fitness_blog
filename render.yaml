@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: ironforge-fitness-blog
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:////var/data/fitness_blog.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: RATELIMIT_ENABLED
+        value: "true"
+    disk:
+      name: ironforge-data
+      mountPath: /var/data
+      sizeGB: 1
