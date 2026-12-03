@@ -1,0 +1,13 @@
+title: IronForge — Fitness & Bodybuilding Blog
+description: Fitness, bodybuilding, and strength training editorial platform built with Python and Flask.
+baseurl: "/fitness-muscle-by-flask"
+theme: jekyll-theme-cayman
+exclude:
+  - .venv/
+  - instance/
+  - migrations/
+  - tests/
+  - app/
+  - Dockerfile
+  - docker-compose.yml
+  - requirements.txt
