@@ -1,14 +1,14 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, render_template
+from flask import Flask, render_template, send_from_directory
 
 from config import config_by_name
 from app.extensions import csrf, db, limiter, login_manager, migrate
 
 
 def create_app(config_name: str | None = None) -> Flask:
-    """Flask Application Factory."""
+    """Flask application factory."""
     load_dotenv()
 
     env_name = config_name or os.environ.get("FLASK_ENV", "development")
@@ -44,6 +44,11 @@ def create_app(config_name: str | None = None) -> Flask:
     app.register_blueprint(rating_bp)
     app.register_blueprint(comment_bp)
     app.register_blueprint(admin_bp)
+
+    # Keep existing /static/uploads URLs while storing files on persistent storage.
+    @app.get("/static/uploads/<path:filename>")
+    def uploaded_file(filename: str):
+        return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
 
     # Register CLI commands
     from app.cli import register_cli
